@@ -11,19 +11,25 @@
 class Solution {
 public:
     ListNode* oddEvenList(ListNode* head) {
-        if(head==NULL||head->next==NULL){
-            return head;
-        }
+            while(head==NULL||head->next==NULL){
+                return head;
+            }
         ListNode*odd=head;
         ListNode*even=head->next;
-        ListNode*start=head->next;
-        while(even!=NULL&&even->next!=NULL){
-            odd->next=even->next;
-            even->next=even->next->next;
-            odd=odd->next;
-            even=even->next;
+        ListNode*evenpos=head->next;
+        // while(head!=NULL&&head->next!=NULL){
+            while(even!=NULL&&even->next!=NULL){
+                odd->next=even->next;
+                odd=odd->next;
+                even->next=odd->next;
+                // odd=odd->next;
+                even=even->next;
+
+            
+
+            // odd->next=evenpos;
         }
-        odd->next=start;
+        odd->next=evenpos;
         return head;
     }
 };
