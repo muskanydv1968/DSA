@@ -10,11 +10,13 @@
  */
 class Solution {
 public:
-int findlen(ListNode*head){
+    int findlen(ListNode*head){
     int l=0;
+    
     while(head!=NULL){
         l++;
-        head=head->next;
+       head=head->next;
+        
     }
     return l;
 }
@@ -22,20 +24,21 @@ int findlen(ListNode*head){
         int L=findlen(head);
         if(L==n){
             ListNode*temp=head;
-            head=head->next;
-            delete(temp);
-            return head;
+           head=head->next;
+           delete(temp);
+           return head;
         }
-        int travel=L-n;
+        int remaining=L-n;
         ListNode*temp=head;
         ListNode*prev=NULL;
-        while(travel--){
+        while(remaining--){
             prev=temp;
             temp=temp->next;
+
         }
-        // delete(temp);
         prev->next=temp->next;
-        delete(temp);
+        delete (temp);
         return head;
+        
     }
 };
