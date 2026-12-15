@@ -10,35 +10,23 @@
  */
 class Solution {
 public:
-    int findlen(ListNode*head){
-    int l=0;
-    
-    while(head!=NULL){
-        l++;
-       head=head->next;
-        
-    }
-    return l;
-}
     ListNode* removeNthFromEnd(ListNode* head, int n) {
-        int L=findlen(head);
-        if(L==n){
-            ListNode*temp=head;
-           head=head->next;
-           delete(temp);
-           return head;
+        ListNode*fast=head;
+        ListNode*slow=head;
+        for(int i=0;i<n;i++){
+            fast=fast->next;
         }
-        int remaining=L-n;
-        ListNode*temp=head;
-        ListNode*prev=NULL;
-        while(remaining--){
-            prev=temp;
-            temp=temp->next;
-
+        if(fast==NULL){
+            return head->next;
         }
-        prev->next=temp->next;
-        delete (temp);
+        while(fast->next!=NULL){
+            slow=slow->next;
+            fast=fast->next;
+        }
+        ListNode*dleteto=slow->next;
+        slow->next=slow->next->next;
+        delete(dleteto);
         return head;
-        
+
     }
 };
